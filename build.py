@@ -22,10 +22,10 @@ def link(path,target):
 def canonical(path):
     return BASE+'/'+path.removesuffix('index.html')
 def layout(path,title,description,body,active='',noindex=False):
-    href=lambda target:link(path,target)
+    href=lambda target: '/'+target if path=='404.html' else link(path,target)
     nav=''.join(f'<a href="{href(s["id"]+"/index.html")}"'+(' aria-current="page"' if active==s['id'] else '')+f'>{E(s["name"])}</a>' for s in SITE['sections'])
     full=SITE['name'] if not title else title+' | '+SITE['name']
-    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="{E(description)}"><title>{E(full)}</title><link rel="canonical" href="{E(canonical(path))}"><meta property="og:title" content="{E(full)}"><meta property="og:description" content="{E(description)}"><meta property="og:url" content="{E(canonical(path))}"><meta property="og:type" content="website">{'<meta name="robots" content="noindex,follow">' if noindex else ''}<link rel="icon" href="{href('assets/favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="{href('assets/style.css')}"></head><body><div class="wrap"><a class="skip" href="#main">跳到正文</a><header class="mast" id="top"><a class="wordmark" href="{href('index.html')}" aria-label="返回首页">{E(SITE['display_name'])}</a><nav class="nav" aria-label="主导航">{nav}</nav><div class="edition">Personal journal / {E(SITE['year'])}</div></header><main id="main">{body}</main><footer class="foot"><span>© {E(SITE['year'])} {E(SITE['author'])} · {E(SITE['display_name'])}</span><a href="{href('index.html')}">首页</a><a href="#top">回到顶部 ↑</a></footer></div></body></html>'''
+    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="{E(description)}"><title>{E(full)}</title><link rel="canonical" href="{E(canonical(path))}"><meta property="og:title" content="{E(full)}"><meta property="og:description" content="{E(description)}"><meta property="og:url" content="{E(canonical(path))}"><meta property="og:type" content="website">{'<meta name="robots" content="noindex,follow">' if noindex else ''}<link rel="icon" href="{href('assets/favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="{href('assets/style.css')}"></head><body><div class="wrap"><a class="skip" href="#main">跳到正文</a><header class="mast" id="top"><a class="wordmark" href="{href('index.html')}" aria-label="返回首页">{E(SITE['display_name'])}</a><nav class="nav" aria-label="主导航">{nav}</nav><div class="edition">Personal journal / {E(SITE['year'])}</div></header><main id="main" tabindex="-1">{body}</main><footer class="foot"><span>© {E(SITE['year'])} {E(SITE['author'])} · {E(SITE['display_name'])}</span><a href="{href('index.html')}">首页</a><a href="#top">回到顶部 ↑</a></footer></div></body></html>'''
 def write(path,content):
     target=OUT/path; target.parent.mkdir(parents=True,exist_ok=True);target.write_text(content,encoding='utf-8')
 def entry_path(x):return f'{x["section"]}/{x["slug"]}/index.html'
@@ -34,7 +34,7 @@ def item(x,path,featured=False):
     if featured:
         art=(ROOT/'src/ota-art.svg').read_text(encoding='utf-8')
         return f'<div class="worklead"><div class="art">{art}</div><a href="{href}"><div class="tag">{tag}</div><h3>{title} ↗</h3><p>{summary}</p></a></div>'
-    return f'<article class="item"><a href="{href}"><span class="tag">{tag}</span><h3>{title}</h3><p>{summary}</p></a><span class="arrow" aria-hidden="true">↗</span></article>'
+    return f'<article class="item"><a href="{href}"><span class="tag">{tag}</span><h3>{title}</h3><p>{summary}</p></a></article>'
 def header(s):
     return f'<header class="pagehead"><div class="eyebrow">{E(s["kicker"])}</div><h1>{E(s["name"])}<span>{E(s["en"])}</span></h1><p>{E(s["description"])}</p></header>'
 about='<p class="aboutcopy">Hi, I’m '+E(SITE['author'])+'.<small>关注产品、心理学、用户体验与人工智能。<br>在这里记录思考、分享作品，并尝试把想法变成现实。</small></p>'
@@ -48,7 +48,7 @@ hero=(ROOT/'src/hero.html').read_text(encoding='utf-8')
 hero=re.sub(r'<p>.*?</p>',lambda _:f'<p>{E(SITE["description"])}</p>',hero,count=1,flags=re.S)
 parts=[]
 for sid,s in SECTIONS.items():
-    path='index.html'; target=link(path,sid+'/index.html'); body=about+f'<div class="item"><a href="{target}"><span class="tag">关于这个空间</span><h3>更多关于我</h3></a><span class="arrow" aria-hidden="true">↗</span></div>' if sid=='about' else ''.join(item(x,path,x.get('featured',False)) for x in ENTRIES if x['section']==sid)
+    path='index.html'; target=link(path,sid+'/index.html'); body=about+f'<div class="item"><a href="{target}"><span class="tag">关于这个空间</span><h3>更多关于我</h3></a></div>' if sid=='about' else ''.join(item(x,path,x.get('featured',False)) for x in ENTRIES if x['section']==sid)
     parts.append(f'<section class="section" id="{sid}"><div class="sectionhead"><h2>{E(s["name"])} <span>{E(s["en"])}</span></h2><a href="{target}">查看全部 ↗</a></div>{body}</section>')
 write('index.html',layout('index.html','',SITE['description'],hero+'<div class="sections">'+''.join(parts)+'</div>'))
 indexable=['index.html']
@@ -65,7 +65,7 @@ for x in ENTRIES:
     body=f'<header class="pagehead"><a class="backlink" href="{back}">← {E(s["name"])}</a><div class="eyebrow">{E(x["tag"])}</div><h1>{E(x["title"])}</h1><p>{E(x["summary"])}</p></header><article class="pagebody article"><div class="status">{E(x["status"])}</div>'+''.join(f'<p>{E(p)}</p>' for p in x['body'])+'</article>'
     write(path,layout(path,x['title'],x['summary'],body,x['section'],not x['published']))
     if x['published']:indexable.append(path)
-write('404.html',layout('404.html','页面未找到','页面未找到','<header class="pagehead"><div class="eyebrow">404</div><h1>未找到这一页。</h1><p>这个地址可能已更改。</p><a class="backlink" href="'+E(BASE)+'/">返回首页 →</a></header>',noindex=True))
+write('404.html',layout('404.html','页面未找到','页面未找到','<header class="pagehead"><div class="eyebrow">404</div><h1>未找到这一页。</h1><p>这个地址可能已更改。</p><a class="backlink" href="/">返回首页 →</a></header>',noindex=True))
 write('.nojekyll','')
 write('robots.txt',f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{E(canonical(p))}</loc></url>\n' for p in indexable)+'</urlset>\n')

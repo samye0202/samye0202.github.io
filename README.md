@@ -28,9 +28,8 @@ python test_site.py
 
 ## GitHub Pages 部署
 
-1. 在 https://github.com/new 创建公开仓库 `samye0202.github.io`，初始化 README，默认分支 main。
-2. 将解压后的 `unfinished-becoming-site` 文件夹**里面的所有文件和子文件夹**上传至仓库根目录，保留目录结构（包含 `docs/.nojekyll`）。可使用 GitHub 网页 Upload files 或 GitHub Desktop。
-3. 在仓库 Settings → Pages 中，Source 选择 Deploy from a branch；Branch 选择 main，目录选择 /docs，Save。
-4. 部署成功后访问 https://samye0202.github.io/。若路径或设置发生变化，检查 Pages 状态。
+在公开仓库 `samye0202/samye0202.github.io` 的 Settings → Pages → Build and deployment 中，将 Source 设为 **GitHub Actions**。
 
-初期使用纯静态 HTML/CSS 和 Python 生成器，而非引入 Astro/Node 依赖。没有后台、用户登录、分析埋点或实际 GEO 监测；已配置基础元信息、canonical、robots.txt 和 sitemap.xml，收录与 AI 引用尚未验证。
+开发分支向 `main` 提交 PR 时，Pages 工作流会重新生成网站、运行测试，并检查提交的 `docs/` 与生成结果是否一致。维护者确认后合并，工作流才会从主分支发布；也可在 Actions → Pages 中选择 main 手动重新运行。
+
+部署成功后，在工作流的 github-pages 环境中打开 https://samye0202.github.io/ 。验证首页、栏目、任一详情页及多层无效路径的 404 返回链接。发布内容的自引用 canonical 与 sitemap 使用该域名；草稿详情可通过链接阅读，但带有 noindex。GEO 收录和引用情况需要上线后另行观测。

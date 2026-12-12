@@ -1,0 +1,8 @@
+[
+  {"section":"works","slug":"ota-monitor","title":"OTA Monitor","tag":"独立项目 · 自动化","summary":"汽车 OTA 竞品追踪工具","status":"项目简介 · 待作者补充","published":true,"body":["OTA Monitor 是一个用于采集、整理和追踪公开汽车 OTA 更新信息的个人项目。","详细的项目背景、实现方案、成果与公开入口将在作者确认后补充。"],"featured":true},
+  {"section":"works","slug":"ai-pm-workflow","title":"AI 产品经理工作流","tag":"项目 · 建设中","summary":"将日常产品工作转化为可复用的流程。","status":"建设中","published":false,"body":["计划探索将信息收集、用户反馈分析及产品研究等工作组织为可复用的 AI 辅助流程。","具体工具链、效果及可验证成果待补充。"]},
+  {"section":"thoughts","slug":"personal-digital-space","title":"为什么要建立一个个人数字空间？","tag":"生活 · 示例选题","summary":"关于记录、创造与长期积累。","status":"示例选题 · 尚未发布文章","published":false,"body":["这是用于验证页面结构的示例选题，尚未撰写正式文章。"]},
+  {"section":"thoughts","slug":"ai-information-entry","title":"当 AI 成为信息入口","tag":"人工智能 · 示例选题","summary":"我们如何理解信息发现与信任？","status":"示例选题 · 尚未发布文章","published":false,"body":["这是用于验证页面结构的示例选题，尚未撰写正式文章。"]},
+  {"section":"lab","slug":"geo-experiment-001","title":"这个网站如何被 AI 发现？","tag":"实验 001 · 规划中","summary":"以本站为实验对象，探索 GEO 与 AI 搜索。","status":"规划中 · 暂无实验结果","published":false,"body":["实验计划：建立一组目标问题，记录 AI 搜索的回答及引用来源，探索不同内容结构与原创信息对网站可见度的影响。","评估将关注引用率、提及率和引用准确性，并考虑模型随机性、索引变化等干扰因素。","当前尚未开展实验，暂无实测数据。"]},
+  {"section":"lab","slug":"product-opportunity-agent","title":"AI 产品机会发现 Agent","tag":"实验 002 · 构想","summary":"从信息与需求中探索新的产品可能性。","status":"构想阶段 · 暂无在线工具","published":false,"body":["构想：利用公开信息与用户需求线索辅助发现潜在产品机会。","本项目仍处于构想阶段，尚未发布可在线体验的产品。"]}
+]

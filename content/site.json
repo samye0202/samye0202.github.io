@@ -1,0 +1,14 @@
+{
+  "name": "Unfinished&Becoming",
+  "display_name": "Unfinished & Becoming",
+  "author": "Sam Ye",
+  "description": "一个关于产品、心理学、用户体验、人工智能与生活的个人数字空间。",
+  "base_url": "https://samye0202.github.io",
+  "year": 2026,
+  "sections": [
+    {"id":"works","name":"作品","en":"Works","kicker":"01 / Selected","description":"记录已经形成的作品、产品实践与独立项目。"},
+    {"id":"thoughts","name":"随想","en":"Thoughts","kicker":"02 / Notes","description":"关于产品、心理学、用户体验、人工智能与生活的思考。"},
+    {"id":"lab","name":"实验室","en":"Lab","kicker":"03 / In progress","description":"记录尚未完成的探索、实验和创意。"},
+    {"id":"about","name":"关于","en":"About","kicker":"04 / The author","description":"关于这个个人数字空间。"}
+  ]
+}

@@ -8,3 +8,11 @@
 .item { display: block; }
 .item > a { position: relative; padding-right: 32px; }
 .item > a::after { content: "↗" / ""; position: absolute; right: 0; top: 14px; font: 20px var(--serif); color: var(--green); }
+
+.foot { align-items: center; justify-content: flex-start; }
+.foot > span { margin-right: auto; }
+.foot .social-link { display: grid; place-items: center; width: 44px; height: 44px; border: 0; }
+.social-link img { display: block; background: #ff2442; border-radius: 8px; padding: 2px; }
+@media (max-width: 600px) {
+  .foot > span { flex-basis: 100%; }
+}

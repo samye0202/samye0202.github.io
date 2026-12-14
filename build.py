@@ -66,7 +66,11 @@ for sid,s in SECTIONS.items():
     indexable.append(path)
 for x in ENTRIES:
     path=entry_path(x); s=SECTIONS[x['section']];back=link(path,x['section']+'/index.html')
-    body=f'<header class="pagehead"><a class="backlink" href="{back}">← {E(s["name"])}</a><div class="eyebrow">{E(x["tag"])}</div><h1>{E(x["title"])}</h1><p>{E(x["summary"])}</p></header><article class="pagebody article"><div class="status">{E(x["status"])}</div>'+''.join(f'<p>{E(p)}</p>' for p in x['body'])+'</article>'
+    resources = ''.join(
+        f'<p><a href="{E(resource["url"])}">{E(resource["label"])}</a></p>'
+        for resource in x.get('links', [])
+    )
+    body=f'<header class="pagehead"><a class="backlink" href="{back}">← {E(s["name"])}</a><div class="eyebrow">{E(x["tag"])}</div><h1>{E(x["title"])}</h1><p>{E(x["summary"])}</p></header><article class="pagebody article"><div class="status">{E(x["status"])}</div>'+''.join(f'<p>{E(p)}</p>' for p in x['body'])+resources+'</article>'
     write(path,layout(path,x['title'],x['summary'],body,x['section'],not x['published']))
     if x['published']:indexable.append(path)
 write('404.html',layout('404.html','页面未找到','页面未找到','<header class="pagehead"><div class="eyebrow">404</div><h1>未找到这一页。</h1><p>这个地址可能已更改。</p><a class="backlink" href="/">返回首页 →</a></header>',noindex=True))

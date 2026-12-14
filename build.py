@@ -24,8 +24,11 @@ def canonical(path):
 def layout(path,title,description,body,active='',noindex=False):
     href=lambda target: '/'+target if path=='404.html' else link(path,target)
     nav=''.join(f'<a href="{href(s["id"]+"/index.html")}"'+(' aria-current="page"' if active==s['id'] else '')+f'>{E(s["name"])}</a>' for s in SITE['sections'])
+    social = (f'<a class="social-link" href="{E(SITE["xiaohongshu_url"])}" '
+              'aria-label="访问我的小红书主页" title="小红书">'
+              f'<img src="{href("assets/xiaohongshu.svg")}" width="32" height="32" alt=""></a>')
     full=SITE['name'] if not title else title+' | '+SITE['name']
-    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="{E(description)}"><title>{E(full)}</title><link rel="canonical" href="{E(canonical(path))}"><meta property="og:title" content="{E(full)}"><meta property="og:description" content="{E(description)}"><meta property="og:url" content="{E(canonical(path))}"><meta property="og:type" content="website">{'<meta name="robots" content="noindex,follow">' if noindex else ''}<link rel="icon" href="{href('assets/favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="{href('assets/style.css')}"></head><body><div class="wrap"><a class="skip" href="#main">跳到正文</a><header class="mast" id="top"><a class="wordmark" href="{href('index.html')}" aria-label="返回首页">{E(SITE['display_name'])}</a><nav class="nav" aria-label="主导航">{nav}</nav><div class="edition">Personal journal / {E(SITE['year'])}</div></header><main id="main" tabindex="-1">{body}</main><footer class="foot"><span>© {E(SITE['year'])} {E(SITE['author'])} · {E(SITE['display_name'])}</span><a href="{href('index.html')}">首页</a><a href="#top">回到顶部 ↑</a></footer></div></body></html>'''
+    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="{E(description)}"><title>{E(full)}</title><link rel="canonical" href="{E(canonical(path))}"><meta property="og:title" content="{E(full)}"><meta property="og:description" content="{E(description)}"><meta property="og:url" content="{E(canonical(path))}"><meta property="og:type" content="website">{'<meta name="robots" content="noindex,follow">' if noindex else ''}<link rel="icon" href="{href('assets/favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="{href('assets/style.css')}"></head><body><div class="wrap"><a class="skip" href="#main">跳到正文</a><header class="mast" id="top"><a class="wordmark" href="{href('index.html')}" aria-label="返回首页">{E(SITE['display_name'])}</a><nav class="nav" aria-label="主导航">{nav}</nav><div class="edition">Personal journal / {E(SITE['year'])}</div></header><main id="main" tabindex="-1">{body}</main><footer class="foot"><span>© {E(SITE['year'])} {E(SITE['author'])} · {E(SITE['display_name'])}</span>{social}<a href="{href('index.html')}">首页</a><a href="#top">回到顶部 ↑</a></footer></div></body></html>'''
 def write(path,content):
     target=OUT/path; target.parent.mkdir(parents=True,exist_ok=True);target.write_text(content,encoding='utf-8')
 def entry_path(x):return f'{x["section"]}/{x["slug"]}/index.html'
@@ -41,6 +44,7 @@ about='<p class="aboutcopy">Hi, I’m '+E(SITE['author'])+'.<small>关注产品�
 # A clean build of the generated output. No source files are removed.
 if OUT.exists(): shutil.rmtree(OUT)
 OUT.mkdir(); (OUT/'assets').mkdir()
+shutil.copy(ROOT/'src/xiaohongshu.svg', OUT/'assets/xiaohongshu.svg')
 shutil.copy(ROOT/'src/style.css',OUT/'assets/style.css')
 write('assets/favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#f5f3ed"/><path d="M32 32 C5 23 20 4 40 14 C62 25 44 55 20 45 C4 37 7 18 14 11 M32 32 C48 43 55 17 59 8" fill="none" stroke="#56654f" stroke-width="2"/><circle cx="32" cy="32" r="3" fill="#56654f"/></svg>')
 hero=(ROOT/'src/hero.html').read_text(encoding='utf-8')

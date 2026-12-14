@@ -5,6 +5,7 @@
   "description": "一个关于产品、心理学、用户体验、人工智能与生活的个人数字空间。",
   "base_url": "https://samye0202.github.io",
   "year": 2026,
+  "xiaohongshu_url": "https://xhslink.com/o/ACtgqOjWzfQ",
   "sections": [
     {"id":"works","name":"作品","en":"Works","kicker":"01 / Selected","description":"记录已经形成的作品、产品实践与独立项目。"},
     {"id":"thoughts","name":"随想","en":"Thoughts","kicker":"02 / Notes","description":"关于产品、心理学、用户体验、人工智能与生活的思考。"},

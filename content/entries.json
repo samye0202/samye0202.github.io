@@ -1,5 +1,28 @@
 [
-  {"section":"works","slug":"ota-monitor","title":"OTA Monitor","tag":"独立项目 · 自动化","summary":"汽车 OTA 竞品追踪工具","status":"项目简介 · 待作者补充","published":true,"body":["OTA Monitor 是一个用于采集、整理和追踪公开汽车 OTA 更新信息的个人项目。","详细的项目背景、实现方案、成果与公开入口将在作者确认后补充。"],"featured":true},
+  {
+    "section": "works",
+    "slug": "ota-monitor",
+    "title": "OTA Monitor · 看看各家汽车都更新了什么",
+    "tag": "独立项目 · 自动化",
+    "summary": "按品牌和功能域查询汽车 OTA 更新，回看报道原文，比较竞品动向。",
+    "status": "已上线 · 车企 OTA 功能查询",
+    "published": true,
+    "body": [
+      "想知道最近哪些品牌改进了智能座舱，往往得先搜几篇报道，再逐篇确认更新了什么。OTA Monitor 把国内车企的 OTA 更新整理到一个页面，追踪范围涵盖传统车企和新能源车企，力求覆盖国内各家品牌。无论你关注哪个品牌，都可以从自己关心的功能开始查。",
+      "比如，你想比较几家车企近一个月在语音助手上的变化。选好日期范围，输入「语音」，再按品牌筛选，就能集中查看相关报道和提取出的功能线索。遇到值得细看的更新，点开原文就能核对细节；准备做竞品分析时，可以把当前筛选结果导出为 CSV，省去逐条复制、整理表格的工夫。"
+    ],
+    "featured": true,
+    "links": [
+      {
+        "label": "打开车企 OTA 功能查询",
+        "url": "https://samye0202.github.io/ota-monitor/"
+      },
+      {
+        "label": "查看 GitHub 项目说明",
+        "url": "https://github.com/samye0202/ota-monitor#readme"
+      }
+    ]
+  },
   {"section":"works","slug":"ai-pm-workflow","title":"AI 产品经理工作流","tag":"项目 · 建设中","summary":"将日常产品工作转化为可复用的流程。","status":"建设中","published":false,"body":["计划探索将信息收集、用户反馈分析及产品研究等工作组织为可复用的 AI 辅助流程。","具体工具链、效果及可验证成果待补充。"]},
   {"section":"thoughts","slug":"personal-digital-space","title":"为什么要建立一个个人数字空间？","tag":"生活 · 示例选题","summary":"关于记录、创造与长期积累。","status":"示例选题 · 尚未发布文章","published":false,"body":["这是用于验证页面结构的示例选题，尚未撰写正式文章。"]},
   {"section":"thoughts","slug":"ai-information-entry","title":"当 AI 成为信息入口","tag":"人工智能 · 示例选题","summary":"我们如何理解信息发现与信任？","status":"示例选题 · 尚未发布文章","published":false,"body":["这是用于验证页面结构的示例选题，尚未撰写正式文章。"]},

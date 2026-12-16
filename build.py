@@ -1,6 +1,7 @@
 """Build a dependency-free static website; Python 3.9+."""
 import html, json, posixpath, re, shutil
 from pathlib import Path
+from string import Template
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'docs'
 SITE=json.loads((ROOT/'content/site.json').read_text(encoding='utf-8'))
@@ -27,8 +28,11 @@ def layout(path,title,description,body,active='',noindex=False):
     social = (f'<a class="social-link" href="{E(SITE["xiaohongshu_url"])}" '
               'aria-label="访问我的小红书主页" title="小红书">'
               f'<img src="{href("assets/xiaohongshu.svg")}" width="32" height="32" alt=""></a>')
+    section_style = ''
+    if path == 'about/index.html':
+        section_style = f'<link rel="stylesheet" href="{href("assets/about/profile.css")}">'
     full=SITE['name'] if not title else title+' | '+SITE['name']
-    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="{E(description)}"><title>{E(full)}</title><link rel="canonical" href="{E(canonical(path))}"><meta property="og:title" content="{E(full)}"><meta property="og:description" content="{E(description)}"><meta property="og:url" content="{E(canonical(path))}"><meta property="og:type" content="website">{'<meta name="robots" content="noindex,follow">' if noindex else ''}<link rel="icon" href="{href('assets/favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="{href('assets/style.css')}"></head><body><div class="wrap"><a class="skip" href="#main">跳到正文</a><header class="mast" id="top"><a class="wordmark" href="{href('index.html')}" aria-label="返回首页">{E(SITE['display_name'])}</a><nav class="nav" aria-label="主导航">{nav}</nav><div class="edition">Personal journal / {E(SITE['year'])}</div></header><main id="main" tabindex="-1">{body}</main><footer class="foot"><span>© {E(SITE['year'])} {E(SITE['author'])} · {E(SITE['display_name'])}</span>{social}<a href="{href('index.html')}">首页</a><a href="#top">回到顶部 ↑</a></footer></div></body></html>'''
+    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="{E(description)}"><title>{E(full)}</title><link rel="canonical" href="{E(canonical(path))}"><meta property="og:title" content="{E(full)}"><meta property="og:description" content="{E(description)}"><meta property="og:url" content="{E(canonical(path))}"><meta property="og:type" content="website">{'<meta name="robots" content="noindex,follow">' if noindex else ''}<link rel="icon" href="{href('assets/favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="{href('assets/style.css')}">{section_style}</head><body><div class="wrap"><a class="skip" href="#main">跳到正文</a><header class="mast" id="top"><a class="wordmark" href="{href('index.html')}" aria-label="返回首页">{E(SITE['display_name'])}</a><nav class="nav" aria-label="主导航">{nav}</nav><div class="edition">Personal journal / {E(SITE['year'])}</div></header><main id="main" tabindex="-1">{body}</main><footer class="foot"><span>© {E(SITE['year'])} {E(SITE['author'])} · {E(SITE['display_name'])}</span>{social}<a href="{href('index.html')}">首页</a><a href="#top">回到顶部 ↑</a></footer></div></body></html>'''
 def write(path,content):
     target=OUT/path; target.parent.mkdir(parents=True,exist_ok=True);target.write_text(content,encoding='utf-8')
 def entry_path(x):return f'{x["section"]}/{x["slug"]}/index.html'
@@ -44,6 +48,7 @@ about='<p class="aboutcopy">Hi, I’m '+E(SITE['author'])+'.<small>关注产品�
 # A clean build of the generated output. No source files are removed.
 if OUT.exists(): shutil.rmtree(OUT)
 OUT.mkdir(); (OUT/'assets').mkdir()
+shutil.copytree(ROOT/'src/about', OUT/'assets/about')
 shutil.copy(ROOT/'src/xiaohongshu.svg', OUT/'assets/xiaohongshu.svg')
 shutil.copy(ROOT/'src/style.css',OUT/'assets/style.css')
 write('assets/favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#f5f3ed"/><path d="M32 32 C5 23 20 4 40 14 C62 25 44 55 20 45 C4 37 7 18 14 11 M32 32 C48 43 55 17 59 8" fill="none" stroke="#56654f" stroke-width="2"/><circle cx="32" cy="32" r="3" fill="#56654f"/></svg>')
@@ -59,10 +64,14 @@ indexable=['index.html']
 for sid,s in SECTIONS.items():
     path=sid+'/index.html'
     if sid=='about':
-        body=about+'<div class="article"><h2>Unfinished &amp; Becoming</h2><p>'+E(SITE['description'])+'</p><p>Always unfinished, always becoming.</p><p>这里是作品、随想与实验的共同入口。更详细的个人介绍与联系方式将在确认公开范围后补充。</p></div>'
+        profile = json.loads((ROOT/'content/about.json').read_text(encoding='utf-8'))
+        template = Template((ROOT/'src/about.html').read_text(encoding='utf-8'))
+        body = template.substitute({key: E(value) for key, value in profile.items()},
+                                   name=E(SITE['name']), display_name=E(SITE['display_name']))
     else:
-        body=''.join(item(x,path,x.get('featured',False)) for x in ENTRIES if x['section']==sid) or '<p>内容待更新。</p>'
-    write(path,layout(path,s['name'],s['description'],header(s)+'<div class="pagebody">'+body+'</div>',sid))
+        items = ''.join(item(x,path,x.get('featured',False)) for x in ENTRIES if x['section']==sid) or '<p>内容待更新。</p>'
+        body = header(s) + '<div class="pagebody">' + items + '</div>'
+    write(path,layout(path,s['name'],s['description'],body,sid))
     indexable.append(path)
 for x in ENTRIES:
     path=entry_path(x); s=SECTIONS[x['section']];back=link(path,x['section']+'/index.html')

@@ -6,6 +6,7 @@
 
 - `content/site.json`：站点名称、作者、域名和栏目。
 - `content/entries.json`：作品、随想、实验的标题、标签、摘要、正文段落和发布状态。
+- `content/about.json`：关于页正式文案。版式在 `src/about.html`，肖像和专用样式在 `src/about/`。
 - `src/`：已确认的首页插图、页面样式。
 - `build.py`：将内容与模板生成静态网页，Python 3.9+，无需安装依赖。
 - `test_site.py`：检查生成的内部链接、标题和 sitemap。
